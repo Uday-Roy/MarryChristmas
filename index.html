@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 2024 | Festive Wonderland</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --christmas-red: #c41e3a;
+            --christmas-green: #165b33;
+            --christmas-gold: #ffcc00;
+            --snow-white: #f8f9fa;
+            --snow-blue: #e3f2fd;
+            --dark-green: #0c3b1c;
+            --dark-red: #8b0000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0c3b1c 0%, #165b33 50%, #0c3b1c 100%);
+            color: var(--snow-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        h1, h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            color: var(--christmas-gold);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: rgba(12, 59, 28, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--christmas-red);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--snow-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--christmas-gold);
+            background-color: rgba(198, 30, 58, 0.2);
+        }
+        
+        .nav-links a.active {
+            background-color: var(--christmas-red);
+            color: white;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background-color: var(--dark-green);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            border-top: 1px solid var(--christmas-gold);
+        }
+        
+        .mobile-nav.active {
+            display: flex;
+        }
+        
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-nav a.active {
+            color: var(--christmas-gold);
+            font-weight: bold;
+        }
+        
+        /* Pages */
+        .page {
+            display: none;
+            min-height: calc(100vh - 80px);
+            padding-top: 80px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Home Page */
+        #home {
+            position: relative;
+        }
+        
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(12, 59, 28, 0.8), rgba(22, 91, 51, 0.7)), url('https://images.unsplash.com/photo-1575915784326-7b87884d60c5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--christmas-gold);
+            text-shadow: 3px 3px 0 var(--christmas-red);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            background-color: var(--christmas-red);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--christmas-gold);
+            color: var(--dark-green);
+            transform: translateY(-3px);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 5rem 5%;
+        }
+        
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--christmas-gold);
+            margin-bottom: 1rem;
+        }
+        
+        /* Gifts Page */
+        #gifts {
+            padding: 2rem 5%;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--christmas-gold);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background-color: var(--christmas-red);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--christmas-red);
+            border-color: var(--christmas-red);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-img {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-price {
+            color: var(--christmas-gold);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .wishlist-btn, .cart-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .wishlist-btn {
+            background-color: transparent;
+            border: 1px solid var(--christmas-gold);
+            color: var(--christmas-gold);
+        }
+        
+        .cart-btn {
+            background-color: var(--christmas-green);
+            color: white;
+        }
+        
+        .wishlist-btn:hover, .cart-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .wishlist-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background-color: var(--dark-green);
+            z-index: 1001;
+            padding: 2rem;
+            overflow-y: auto;
+            transition: right 0.5s;
+            border-left: 3px solid var(--christmas-red);
+        }
+        
+        .wishlist-sidebar.active {
+            right: 0;
+        }
+        
+        .wishlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-wishlist {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Stories Page */
+        #stories {
+            padding: 2rem 5%;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--christmas-red);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--christmas-gold);
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: -10px;
+            background-color: var(--christmas-gold);
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        /* Countdown Page */
+        #countdown {
+            padding: 2rem 5%;
+            text-align: center;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            min-width: 150px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--christmas-gold);
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        
+        .tasks {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .task-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: left;
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .task-complete {
+            background-color: var(--christmas-green);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .task-complete:hover {
+            background-color: var(--christmas-gold);
+            color: var(--dark-green);
+        }
+        
+        .task-complete.done {
+            background-color: var(--christmas-gold);
+            color: var(--dark-green);
+        }
+        
+        /* Contact Page */
+        #contact {
+            padding: 2rem 5%;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--christmas-gold);
+        }
+        
+        .map-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .map-placeholder {
+            font-size: 5rem;
+            color: var(--christmas-red);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .social-icon {
+            font-size: 2rem;
+            color: var(--snow-white);
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: var(--christmas-gold);
+            transform: translateY(-5px);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: rgba(12, 59, 28, 0.95);
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 2px solid var(--christmas-red);
+            margin-top: 3rem;
+        }
+        
+        .newsletter {
+            margin: 2rem 0;
+        }
+        
+        .newsletter-input {
+            padding: 0.8rem 1rem;
+            border-radius: 30px 0 0 30px;
+            border: 1px solid var(--christmas-gold);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            width: 250px;
+        }
+        
+        .newsletter-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 0 30px 30px 0;
+            background-color: var(--christmas-red);
+            color: white;
+            border: 1px solid var(--christmas-red);
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: -5px;
+        }
+        
+        /* Snowfall Effect */
+        #snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .wishlist-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .countdown-item {
+                min-width: 120px;
+                padding: 1.5rem;
+            }
+            
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: var(--dark-green);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            border: 3px solid var(--christmas-gold);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Confetti */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowfall Effect -->
+    <div id="snowflakes"></div>
+    
+    <!-- Confetti Effect -->
+    <canvas id="confetti"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1><i class="fas fa-tree"></i> Merry Christmas</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="gifts">Gifts</a>
+            <a href="#" class="nav-link" data-page="stories">Stories</a>
+            <a href="#" class="nav-link" data-page="countdown">Countdown</a>
+            <a href="#" class="nav-link" data-page="contact">Contact</a>
+            <button id="wishlist-toggle" class="cta-button"><i class="fas fa-heart"></i> Wishlist</button>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="gifts">Gifts</a>
+            <a href="#" class="nav-link" data-page="stories">Stories</a>
+            <a href="#" class="nav-link" data-page="countdown">Countdown</a>
+            <a href="#" class="nav-link" data-page="contact">Contact</a>
+            <button id="mobile-wishlist-toggle" class="cta-button" style="margin-top: 1rem;"><i class="fas fa-heart"></i> Wishlist</button>
+        </div>
+    </nav>
+    
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlist-sidebar">
+        <div class="wishlist-header">
+            <h2><i class="fas fa-heart"></i> My Wishlist</h2>
+            <button class="close-wishlist" id="close-wishlist">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="wishlist-items"></div>
+        <p id="empty-wishlist" style="text-align: center; margin-top: 2rem;">Your wishlist is empty. Add some gifts!</p>
+    </div>
+    
+    <!-- Pages -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Merry Christmas!</h1>
+                <p>Experience the magic of the holiday season with our festive collection of gifts, stories, and traditions.</p>
+                <button class="cta-button" id="explore-gifts">Explore Gifts <i class="fas fa-gift"></i></button>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gifts"></i>
+                    </div>
+                    <h3>Gift Ideas</h3>
+                    <p>Discover the perfect presents for your loved ones from our curated collection.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sleigh"></i>
+                    </div>
+                    <h3>Santa Tracker</h3>
+                    <p>Follow Santa's journey around the world on Christmas Eve with our live tracker.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Hot Deals</h3>
+                    <p>Get exclusive Christmas discounts and special offers for a limited time.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gifts Page -->
+        <section id="gifts" class="page">
+            <h2 class="page-title">Christmas Gifts <i class="fas fa-gift"></i></h2>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Gifts</button>
+                <button class="filter-btn" data-filter="toys">Toys</button>
+                <button class="filter-btn" data-filter="decorations">Decorations</button>
+                <button class="filter-btn" data-filter="clothing">Clothing</button>
+                <button class="filter-btn" data-filter="electronics">Electronics</button>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be generated by JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Stories Page -->
+        <section id="stories" class="page">
+            <h2 class="page-title">Christmas Stories & Traditions <i class="fas fa-book-open"></i></h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Origin of Christmas Trees</h3>
+                        <p>Evergreen trees have been used in winter festivals for thousands of years. The modern Christmas tree tradition began in 16th century Germany.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>First Christmas Cards</h3>
+                        <p>The first commercial Christmas cards were commissioned in London in 1843 by Sir Henry Cole, who wanted to save time on his holiday correspondence.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Santa Claus Evolution</h3>
+                        <p>Santa Claus evolved from St. Nicholas, a 4th-century Greek bishop known for his generosity. The modern image was popularized in the 19th century.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Christmas Carols</h3>
+                        <p>Caroling began as an ancient English tradition called wassailing, where people would go door-to-door singing in exchange for food and drink.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <h3>Christmas Movie Classics</h3>
+                <p style="max-width: 800px; margin: 1rem auto;">From "It's a Wonderful Life" to "Home Alone", Christmas movies have become an integral part of holiday traditions around the world.</p>
+                <button class="cta-button" id="play-trailer"><i class="fas fa-play"></i> Play Christmas Trailer</button>
+            </div>
+        </section>
+        
+        <!-- Countdown Page -->
+        <section id="countdown" class="page">
+            <h2 class="page-title">Christmas Countdown <i class="fas fa-clock"></i></h2>
+            <p>Days until Christmas morning!</p>
+            
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 3rem;">Festive Tasks</h3>
+            <p>Complete these tasks to get into the Christmas spirit!</p>
+            
+            <div class="tasks">
+                <div class="task-card">
+                    <div class="task-header">
+                        <h4>Decorate a Christmas Tree</h4>
+                        <button class="task-complete">Mark Complete</button>
+                    </div>
+                    <p>Add ornaments, lights, and a star topper to your tree.</p>
+                </div>
+                
+                <div class="task-card">
+                    <div class="task-header">
+                        <h4>Bake Christmas Cookies</h4>
+                        <button class="task-complete">Mark Complete</button>
+                    </div>
+                    <p>Make gingerbread men or sugar cookies with festive shapes.</p>
+                </div>
+                
+                <div class="task-card">
+                    <div class="task-header">
+                        <h4>Watch a Christmas Movie</h4>
+                        <button class="task-complete">Mark Complete</button>
+                    </div>
+                    <p>Enjoy a classic holiday film with family or friends.</p>
+                </div>
+                
+                <div class="task-card">
+                    <div class="task-header">
+                        <h4>Donate to Charity</h4>
+                        <button class="task-complete">Mark Complete</button>
+                    </div>
+                    <p>Spread holiday cheer by helping those in need.</p>
+                </div>
+                
+                <div class="task-card">
+                    <div class="task-header">
+                        <h4>Sing Christmas Carols</h4>
+                        <button class="task-complete">Mark Complete</button>
+                    </div>
+                    <p>Go caroling with friends or sing along at home.</p>
+                </div>
+                
+                <div class="task-card">
+                    <div class="task-header">
+                        <h4>Write Holiday Cards</h4>
+                        <button class="task-complete">Mark Complete</button>
+                    </div>
+                    <p>Send warm wishes to friends and family.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <h2 class="page-title">Contact & Wishes <i class="fas fa-envelope"></i></h2>
+            
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>Send Christmas Wishes</h3>
+                    <form id="wishes-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Christmas Message</label>
+                            <textarea id="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="cta-button" style="width: 100%;">Send Wishes <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+                
+                <div class="map-container">
+                    <h3>Find Us at the North Pole <i class="fas fa-map-marker-alt"></i></h3>
+                    <div class="map-placeholder">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <p style="margin-top: 1rem;">Santa's Workshop, North Pole</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="logo">
+            <h2><i class="fas fa-tree"></i> Merry Christmas</h2>
+        </div>
+        
+        <div class="newsletter">
+            <h3>Get Festive Updates</h3>
+            <p>Subscribe to our newsletter for holiday tips and exclusive offers!</p>
+            <form id="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+        
+        <p>&copy; 2024 Merry Christmas Website. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--christmas-red);"></i> for the holiday season.</p>
+    </footer>
+    
+    <!-- Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-product-name">Product Name</h2>
+                <button class="close-modal" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modal-product-details">
+                <!-- Product details will be filled by JavaScript -->
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button class="wishlist-btn" id="modal-wishlist-btn"><i class="fas fa-heart"></i> Add to Wishlist</button>
+                <button class="cart-btn" id="modal-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== GLOBAL VARIABLES ==========
+        let wishlist = [];
+        let products = [];
+        
+        // ========== DOM ELEMENTS ==========
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        const exploreGiftsBtn = document.getElementById('explore-gifts');
+        const wishlistToggle = document.getElementById('wishlist-toggle');
+        const mobileWishlistToggle = document.getElementById('mobile-wishlist-toggle');
+        const wishlistSidebar = document.getElementById('wishlist-sidebar');
+        const closeWishlist = document.getElementById('close-wishlist');
+        const wishlistItems = document.getElementById('wishlist-items');
+        const emptyWishlist = document.getElementById('empty-wishlist');
+        const productsGrid = document.getElementById('products-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productModal = document.getElementById('product-modal');
+        const closeModal = document.getElementById('close-modal');
+        const countdownDays = document.getElementById('days');
+        const countdownHours = document.getElementById('hours');
+        const countdownMinutes = document.getElementById('minutes');
+        const countdownSeconds = document.getElementById('seconds');
+        const taskButtons = document.querySelectorAll('.task-complete');
+        const wishesForm = document.getElementById('wishes-form');
+        const newsletterForm = document.getElementById('newsletter-form');
+        const playTrailerBtn = document.getElementById('play-trailer');
+        const snowflakesContainer = document.getElementById('snowflakes');
+        const confettiCanvas = document.getElementById('confetti');
+        
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the website
+            createSnowflakes();
+            initializeProducts();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Load wishlist from localStorage
+            const savedWishlist = localStorage.getItem('christmasWishlist');
+            if (savedWishlist) {
+                wishlist = JSON.parse(savedWishlist);
+                updateWishlistDisplay();
+            }
+            
+            // Set current year in footer if needed
+            document.querySelector('.footer p').innerHTML = document.querySelector('.footer p').innerHTML.replace('2024', new Date().getFullYear());
+        });
+        
+        // ========== NAVIGATION ==========
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get the page to show
+                const pageToShow = this.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show the selected page
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === pageToShow) {
+                        page.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                mobileNav.classList.remove('active');
+            });
+        });
+        
+        // Mobile menu toggle
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+        
+        // Explore gifts button
+        exploreGiftsBtn.addEventListener('click', function() {
+            // Switch to gifts page
+            navLinks.forEach(navLink => navLink.classList.remove('active'));
+            document.querySelector('.nav-link[data-page="gifts"]').classList.add('active');
+            
+            pages.forEach(page => {
+                page.classList.remove('active');
+                if (page.id === 'gifts') {
+                    page.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu if open
+            mobileNav.classList.remove('active');
+        });
+        
+        // ========== SNOWFLAKES EFFECT ==========
+        function createSnowflakes() {
+            const snowflakeCount = 100;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Random size between 2px and 8px
+                const size = Math.random() * 6 + 2;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // Random position
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                
+                // Random opacity
+                snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                // Random animation duration
+                const duration = Math.random() * 10 + 5;
+                snowflake.style.animationDuration = `${duration}s`;
+                
+                // Random animation delay
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+        // ========== PRODUCTS SYSTEM ==========
+        function initializeProducts() {
+            // Sample product data
+            products = [
+                {
+                    id: 1,
+                    name: "Christmas Teddy Bear",
+                    price: 29.99,
+                    category: "toys",
+                    image: "https://images.unsplash.com/photo-1547707186-6b30d5c2d7c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "A soft and cuddly teddy bear with a festive red bow, perfect for children."
+                },
+                {
+                    id: 2,
+                    name: "LED Christmas Lights",
+                    price: 24.99,
+                    category: "decorations",
+                    image: "https://images.unsplash.com/photo-1513885535751-8d2c5c595b33?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "Energy-efficient LED lights with 8 different lighting modes for your tree."
+                },
+                {
+                    id: 3,
+                    name: "Christmas Sweater",
+                    price: 39.99,
+                    category: "clothing",
+                    image: "https://images.unsplash.com/photo-1575915784326-7b87884d60c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "Festive ugly Christmas sweater with reindeer design, available in multiple sizes."
+                },
+                {
+                    id: 4,
+                    name: "Smart Christmas Tree",
+                    price: 199.99,
+                    category: "electronics",
+                    image: "https://images.unsplash.com/photo-1606836133730-46c7f6c9346c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "A pre-lit artificial tree with smartphone-controlled color-changing LEDs."
+                },
+                {
+                    id: 5,
+                    name: "Santa Claus Puzzle",
+                    price: 19.99,
+                    category: "toys",
+                    image: "https://images.unsplash.com/photo-1596461404969-9d4c4e3218e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "500-piece jigsaw puzzle featuring Santa Claus and his reindeer."
+                },
+                {
+                    id: 6,
+                    name: "Glass Ornament Set",
+                    price: 34.99,
+                    category: "decorations",
+                    image: "https://images.unsplash.com/photo-1579014280272-75c1c5d17919?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "Set of 12 hand-blown glass Christmas ornaments with intricate designs."
+                },
+                {
+                    id: 7,
+                    name: "Christmas Socks Set",
+                    price: 14.99,
+                    category: "clothing",
+                    image: "https://images.unsplash.com/photo-1603487742131-4160ec999306?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "Pack of 5 cozy Christmas socks with fun holiday patterns."
+                },
+                {
+                    id: 8,
+                    name: "Wireless Bluetooth Speaker",
+                    price: 59.99,
+                    category: "electronics",
+                    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    description: "Portable speaker with Christmas-themed design, perfect for playing carols."
+                }
+            ];
+            
+            // Render all products initially
+            renderProducts(products);
+            
+            // Add filter functionality
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active filter button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter products
+                    const filter = this.getAttribute('data-filter');
+                    let filteredProducts;
+                    
+                    if (filter === 'all') {
+                        filteredProducts = products;
+                    } else {
+                        filteredProducts = products.filter(product => product.category === filter);
+                    }
+                    
+                    // Render filtered products
+                    renderProducts(filteredProducts);
+                });
+            });
+        }
+        
+        function renderProducts(productsToRender) {
+            productsGrid.innerHTML = '';
+            
+            productsToRender.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.setAttribute('data-id', product.id);
+                
+                // Check if product is in wishlist
+                const isInWishlist = wishlist.some(item => item.id === product.id);
+                
+                productCard.innerHTML = `
+                    <div class="product-img" style="background-image: url('${product.image}')"></div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <p>${product.description.substring(0, 80)}...</p>
+                        <div class="product-actions">
+                            <button class="wishlist-btn ${isInWishlist ? 'active' : ''}" data-id="${product.id}">
+                                <i class="fas fa-heart"></i> ${isInWishlist ? 'In Wishlist' : 'Wishlist'}
+                            </button>
+                            <button class="cart-btn" data-id="${product.id}">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to the new buttons
+            document.querySelectorAll('.product-card .wishlist-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    toggleWishlist(productId);
+                });
+            });
+            
+            document.querySelectorAll('.product-card .cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+            
+            // Add click event to product cards for modal view
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Don't open modal if clicking on buttons
+                    if (!e.target.closest('.wishlist-btn') && !e.target.closest('.cart-btn')) {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        openProductModal(productId);
+                    }
+                });
+            });
+        }
+        
+        // ========== WISHLIST SYSTEM ==========
+        function toggleWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            const index = wishlist.findIndex(item => item.id === productId);
+            
+            if (index === -1) {
+                // Add to wishlist
+                wishlist.push(product);
+                showNotification(`${product.name} added to wishlist!`, 'success');
+            } else {
+                // Remove from wishlist
+                wishlist.splice(index, 1);
+                showNotification(`${product.name} removed from wishlist`, 'info');
+            }
+            
+            // Update localStorage
+            localStorage.setItem('christmasWishlist', JSON.stringify(wishlist));
+            
+            // Update display
+            updateWishlistDisplay();
+            
+            // Re-render products to update wishlist buttons
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            let filteredProducts;
+            
+            if (activeFilter === 'all') {
+                filteredProducts = products;
+            } else {
+                filteredProducts = products.filter(product => product.category === activeFilter);
+            }
+            
+            renderProducts(filteredProducts);
+        }
+        
+        function updateWishlistDisplay() {
+            wishlistItems.innerHTML = '';
+            
+            if (wishlist.length === 0) {
+                emptyWishlist.style.display = 'block';
+            } else {
+                emptyWishlist.style.display = 'none';
+                
+                wishlist.forEach(product => {
+                    const wishlistItem = document.createElement('div');
+                    wishlistItem.className = 'product-card';
+                    wishlistItem.style.marginBottom = '1rem';
+                    
+                    wishlistItem.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 60px; height: 60px; border-radius: 8px; background-image: url('${product.image}'); background-size: cover; background-position: center;"></div>
+                            <div>
+                                <h4 style="margin-bottom: 0.2rem;">${product.name}</h4>
+                                <div class="product-price">$${product.price.toFixed(2)}</div>
+                            </div>
+                            <button class="remove-from-wishlist" data-id="${product.id}" style="margin-left: auto; background: none; border: none; color: var(--christmas-red); cursor: pointer;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    wishlistItems.appendChild(wishlistItem);
+                });
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.remove-from-wishlist').forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        toggleWishlist(productId);
+                    });
+                });
+            }
+        }
+        
+        // Wishlist sidebar toggle
+        wishlistToggle.addEventListener('click', function() {
+            wishlistSidebar.classList.add('active');
+        });
+        
+        mobileWishlistToggle.addEventListener('click', function() {
+            wishlistSidebar.classList.add('active');
+            mobileNav.classList.remove('active');
+        });
+        
+        closeWishlist.addEventListener('click', function() {
+            wishlistSidebar.classList.remove('active');
+        });
+        
+        // ========== MODAL SYSTEM ==========
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const isInWishlist = wishlist.some(item => item.id === productId);
+            
+            document.getElementById('modal-product-name').textContent = product.name;
+            
+            document.getElementById('modal-product-details').innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div style="width: 100%; height: 200px; border-radius: 10px; background-image: url('${product.image}'); background-size: cover; background-position: center;"></div>
+                    <div class="product-price">$${product.price.toFixed(2)}</div>
+                    <p>${product.description}</p>
+                    <p><strong>Category:</strong> ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                </div>
+            `;
+            
+            // Update modal buttons
+            const modalWishlistBtn = document.getElementById('modal-wishlist-btn');
+            const modalCartBtn = document.getElementById('modal-cart-btn');
+            
+            modalWishlistBtn.setAttribute('data-id', product.id);
+            modalCartBtn.setAttribute('data-id', product.id);
+            
+            modalWishlistBtn.innerHTML = `<i class="fas fa-heart"></i> ${isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}`;
+            
+            // Add event listeners to modal buttons
+            modalWishlistBtn.onclick = function() {
+                toggleWishlist(productId);
+                productModal.classList.remove('active');
+                showNotification(`${isInWishlist ? 'Removed from' : 'Added to'} wishlist!`, 'success');
+            };
+            
+            modalCartBtn.onclick = function() {
+                addToCart(productId);
+                productModal.classList.remove('active');
+            };
+            
+            // Show modal
+            productModal.classList.add('active');
+        }
+        
+        closeModal.addEventListener('click', function() {
+            productModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === productModal) {
+                productModal.classList.remove('active');
+            }
+        });
+        
+        // ========== COUNTDOWN TIMER ==========
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let christmas = new Date(currentYear, 11, 25); // December is month 11 (0-indexed)
+            
+            // If Christmas has already passed this year, set it to next year
+            if (now > christmas) {
+                christmas = new Date(currentYear + 1, 11, 25);
+            }
+            
+            const timeRemaining = christmas - now;
+            
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+            
+            countdownDays.textContent = days.toString().padStart(2, '0');
+            countdownHours.textContent = hours.toString().padStart(2, '0');
+            countdownMinutes.textContent = minutes.toString().padStart(2, '0');
+            countdownSeconds.textContent = seconds.toString().padStart(2, '0');
+            
+            // Trigger confetti when it's exactly Christmas
+            if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+                triggerConfetti();
+            }
+        }
+        
+        // ========== TASK COMPLETION ==========
+        taskButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.classList.contains('done')) {
+                    this.classList.remove('done');
+                    this.textContent = 'Mark Complete';
+                    showNotification('Task marked as incomplete', 'info');
+                } else {
+                    this.classList.add('done');
+                    this.textContent = 'Completed!';
+                    showNotification('Task completed! Keep up the Christmas spirit!', 'success');
+                    triggerConfetti();
+                }
+            });
+        });
+        
+        // ========== FORMS ==========
+        wishesForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            console.log('Christmas wishes submitted:', { name, email, message });
+            
+            // Show success message
+            showNotification('Your Christmas wishes have been sent! Thank you!', 'success');
+            
+            // Reset form
+            this.reset();
+            
+            // Trigger confetti
+            triggerConfetti();
+        });
+        
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailInput = this.querySelector('.newsletter-input');
+            const email = emailInput.value;
+            
+            // In a real application, you would send this to a newsletter service
+            console.log('Newsletter subscription:', email);
+            
+            // Show success message
+            showNotification('Thank you for subscribing to our festive newsletter!', 'success');
+            
+            // Reset form
+            emailInput.value = '';
+            
+            // Trigger confetti
+            triggerConfetti();
+        });
+        
+        // ========== NOTIFICATION SYSTEM ==========
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                z-index: 9999;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                animation: slideIn 0.3s ease;
+            `;
+            
+            // Set color based on type
+            if (type === 'success') {
+                notification.style.backgroundColor = 'var(--christmas-green)';
+                notification.style.borderLeft = '5px solid var(--christmas-gold)';
+            } else {
+                notification.style.backgroundColor = 'var(--christmas-red)';
+                notification.style.borderLeft = '5px solid var(--christmas-gold)';
+            }
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+            
+            // Add CSS for animations
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // ========== CONFETTI EFFECT ==========
+        function triggerConfetti() {
+            confettiCanvas.style.display = 'block';
+            const ctx = confettiCanvas.getContext('2d');
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            
+            const confettiPieces = [];
+            const colors = ['#c41e3a', '#165b33', '#ffcc00', '#ffffff'];
+            
+            // Create confetti pieces
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                    r: Math.random() * 10 + 5,
+                    d: Math.random() * 5 + 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 10,
+                    tiltAngleIncrement: Math.random() * 0.07 + 0.05,
+                    tiltAngle: 0
+                });
+            }
+            
+            let animationFrame;
+            let time = 0;
+            
+            function drawConfetti() {
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                
+                confettiPieces.forEach(p => {
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r / 2;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
+                    ctx.stroke();
+                    
+                    // Update confetti position
+                    p.tiltAngle += p.tiltAngleIncrement;
+                    p.y += (Math.cos(time + p.d) + 1 + p.r / 2) / 2;
+                    p.x += Math.sin(time);
+                    p.tilt = Math.sin(p.tiltAngle) * 15;
+                    
+                    // Reset if out of screen
+                    if (p.y > confettiCanvas.height) {
+                        p.x = Math.random() * confettiCanvas.width;
+                        p.y = -20;
+                    }
+                });
+                
+                time += 0.05;
+                
+                // Stop after 3 seconds
+                if (time < 3) {
+                    animationFrame = requestAnimationFrame(drawConfetti);
+                } else {
+                    cancelAnimationFrame(animationFrame);
+                    confettiCanvas.style.display = 'none';
+                }
+            }
+            
+            drawConfetti();
+        }
+        
+        // ========== ADD TO CART FUNCTION ==========
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            showNotification(`${product.name} added to cart!`, 'success');
+            triggerConfetti();
+        }
+        
+        // Play trailer button
+        playTrailerBtn.addEventListener('click', function() {
+            showNotification('Christmas trailer playing! Enjoy the festive spirit!', 'success');
+            triggerConfetti();
+        });
+        
+        // ========== RESPONSIVE ADJUSTMENTS ==========
+        window.addEventListener('resize', function() {
+            // Update confetti canvas size
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
